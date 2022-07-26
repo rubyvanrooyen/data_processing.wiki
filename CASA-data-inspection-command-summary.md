@@ -34,15 +34,17 @@ plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='
 
 plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
 
-
-
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
 
 
 fieldname = 'J0108+0134'
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', plotrange=[-1, -1, -180, 180])
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', plotrange=[-1, -1, -180, 180], iteraxis='antenna')
 
-plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
 
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
+
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
 
 ```
 Note: When inspecting data cleaned using the CARACal RFI masks, baseline averaging will lead to unexpected results due to NaN values not being handled correctly in the `plotms` averaging. In that case, remove `avgbaseline=True`.
