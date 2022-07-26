@@ -21,3 +21,28 @@ Identify field names, integration time and number of channels (basic averaging p
 2022-07-26 11:14:19	INFO	listobs::ms::summary+	  0      none    4096   TOPO    1639.256        13.062     53500.0   1665.9992   XX  XY  YX  YY
 ...
 ```
+
+Inspect for phase errors
+```
+avgtime = '13405'
+avgchannel = '4096'
+fieldname = 'J0408-6545'
+
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', plotrange=[-1, -1, -180, 180])
+
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr')
+
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
+
+
+
+
+
+fieldname = 'J0108+0134'
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', plotrange=[-1, -1, -180, 180])
+
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr')
+
+
+```
+Note: When inspecting data cleaned using the CARACal RFI masks, baseline averaging will lead to unexpected results due to NaN values not being handled correctly in the `plotms` averaging. In that case, remove `avgbaseline=True`.
