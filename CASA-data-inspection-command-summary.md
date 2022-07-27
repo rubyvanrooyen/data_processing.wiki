@@ -22,7 +22,7 @@ Identify field names, integration time and number of channels (basic averaging p
 ...
 ```
 
-Inspect for phase errors
+Inspect for phase/amplitude outliers
 ```
 avgtime = '13405'
 avgchannel = '4096'
@@ -48,3 +48,49 @@ plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn
 
 ```
 Note: When inspecting data cleaned using the CARACal RFI masks, baseline averaging will lead to unexpected results due to NaN values not being handled correctly in the `plotms` averaging. In that case, remove `avgbaseline=True`.
+
+Check calibration table results
+```
+calibrator = 'J0408-6545'
+ktable='3C39_comet_OH-1627186165_sdp_l0-1gc_primary.K1'
+plotms(vis=ktable, xaxis='ant1', yaxis='delay', field=calibrator, coloraxis='baseline')
+
+btable='3C39_comet_OH-1627186165_sdp_l0-1gc_primary.B1'
+plotms(vis=btable, xaxis='freq', yaxis='phase', field=calibrator, coloraxis='baseline', plotrange=[1.656, 1.674, 0, 0])
+plotms(vis=btable, xaxis='freq', yaxis='amp', field=calibrator, coloraxis='baseline', plotrange=[1.656, 1.674, 0, 0])
+
+gtable='3C39_comet_OH-1627186165_sdp_l0-1gc_primary_append-0.G1'
+plotms(vis=gtable, xaxis='time', yaxis='phase', field=calibrator, coloraxis='baseline')
+plotms(vis=gtable, xaxis='time', yaxis='amp', field=calibrator, coloraxis='baseline')
+
+
+calibrator = 'J0108+0134'
+ktable='3C39_comet_OH-1627186165_sdp_l0-1gc_secondary.K1'
+plotms(vis=ktable, xaxis='ant1', yaxis='delay', field=calibrator, coloraxis='baseline')
+
+gtable='3C39_comet_OH-1627186165_sdp_l0-1gc_primary_append-0.G1'
+plotms(vis=gtable, xaxis='time', yaxis='phase', field=calibrator, coloraxis='baseline')
+plotms(vis=gtable, xaxis='time', yaxis='amp', field=calibrator, coloraxis='baseline')
+
+```
+
+Check calibration results on calibrators
+```
+msfile = '1627186165_sdp_l0-cal.ms'
+avgtime = '13405'
+avgchannel = '4096'
+
+
+calibrator = 'J0408-6545'
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+
+calibrator = 'J0108+0134'
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+
+```
