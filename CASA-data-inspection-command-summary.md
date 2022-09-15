@@ -91,3 +91,10 @@ plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn
 plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
 ```
 
+Inspecting calibrated target
+```
+plotms(vis='1627186165_sdp_l0-3c39-corr.ms', xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+
+plotms(vis='1627186165_sdp_l0-3c39-corr.ms', xaxis='freq', yaxis='phase', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+
+```
