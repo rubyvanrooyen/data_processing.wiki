@@ -93,8 +93,10 @@ plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='
 
 Inspecting calibrated target
 ```
-plotms(vis='1627186165_sdp_l0-3c39-corr.ms', xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+msfile='1627186165_sdp_l0-3c39-corr.ms'
 
-plotms(vis='1627186165_sdp_l0-3c39-corr.ms', xaxis='freq', yaxis='phase', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
 
 ```
