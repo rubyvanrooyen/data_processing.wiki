@@ -94,9 +94,22 @@ plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='
 Inspecting calibrated target
 ```
 msfile='1627186165_sdp_l0-3c39-corr.ms'
+avgtime = '13734'
+avgchannel = '32768'
 
 plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
 
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
 
+plotms(vis=msfile, xaxis='uvdist', yaxis='amp', correlation='XX,YY', antenna='*&*', coloraxis='corr)
+
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
+
+```
+
+Inspect line data ranges (after uvcontsub)
+```
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', spw='*:1.66494GHz~1.66681GHz')
+
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', spw='*:1.66662GHz~1.66915GHz')
 ```
