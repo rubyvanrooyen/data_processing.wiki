@@ -20,7 +20,7 @@ print('Dynamic range in continuum image: '+str(peak/rms))
 ```
 
 Use the results to set the clean threshold.
-Resulting dirty image gives SNR = 0.0008595574428378256 Jy, set the clean threshold to 3 times the RMS value approx 3 mJy
+Resulting dirty image gives `SNR = 0.0008595574428378256 Jy`, set the clean threshold to 3 times the RMS value approx `3 mJy`
 
 Select a signal free region in the image to estimate dynamic range
 ```
@@ -55,4 +55,38 @@ tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell
 
 viewer(image_namebase+'.image')
 viewer(image_namebase+'.residual')
+```
+
+To improve calibration using self calibration follow a basic strategy of cleaning, applying gaincal, evaluating.
+Once done, transfer the gain and amplitude calibration solutions to the full spectral dataset   
+A couple typical cases in which selfcal can help improve the image of the target source:
+* Extensive artifacts from the source of interest due to calibration errors
+* Extensive artifacts from a background source due to direction-independent calibration errors
+
+Creating the initial model
+```
+image_namebase='target-3c39-cont.model0'
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=1000, gain=0.85, deconvolver='hogbom', interactive=True, weighting='briggs', robust=-1, savemodel='modelcolumn')
+```
+
+Inspecting the model visibilities
+```
+plotms(vis=msfile, xaxis='UVwave', yaxis='amp', ydatacolumn='model', avgchannel='32768', avgtime='13734')
+```
+
+Solving self calibration gain table.
+Use the model that we just created above and compare it to the data in order to create a table of corrections to apply to the data.    
+Create initial self-calibration table and inspect results
+```
+gaincal(vis=msfile, caltable='selfcal_gain.G0', solint='int', calmode='p', gaintype='G', minsnr=0)
+plotms(vis='selfcal_gain.G0', xaxis='time', yaxis='phase', iteraxis='antenna', gridrows=3, gridcols=3, coloraxis='corr')
+```
+We can combine polarizations to improve the solution signal-to-noise ratio, if we observed that the solutions for the two polarizations were very similar, add combine='spw'.
+To inspect if this is true, inspect solutions coloured by SPW
+```
+plotms(vis='selfcal_gain.G0', xaxis='time', yaxis='phase', iteraxis='antenna', gridrows=3, gridcols=3, coloraxis='spw')
+```
+Similarly, to check if we can combine scans
+```
+plotms(vis='selfcal_gain.G0', xaxis='time', yaxis='phase', antenna=<ant>, iteraxis='spw',gridrows=3, gridcols=3, coloraxis='scan')
 ```
