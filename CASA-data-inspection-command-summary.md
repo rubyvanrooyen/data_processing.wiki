@@ -101,7 +101,7 @@ plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgti
 
 plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
 
-plotms(vis=msfile, xaxis='uvdist', yaxis='amp', correlation='XX,YY', antenna='*&*', coloraxis='corr)
+plotms(vis=msfile, xaxis='uvdist', yaxis='amp', correlation='XX,YY', antenna='*&*', coloraxis='corr, avgchannel='32768', avgtime='13734')
 
 plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
 
