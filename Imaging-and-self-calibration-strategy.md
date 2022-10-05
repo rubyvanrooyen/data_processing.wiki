@@ -39,7 +39,7 @@ Clean and insert model into MS
 ```
 image_namebase='target-3c39-cont.standard.dirty'
 
-tclean(vis=msfile, imagename=outname, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, pblimit=-1, gridder='standard', chanchunks=-1)
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, pblimit=-1, gridder='standard', chanchunks=-1)
 ```
 
 For wideband imaging, turn off primary beam mask (`pblimit<0`) and account for the w-term
@@ -50,63 +50,59 @@ Set `wprojplanes=-1` so that it will be calculated internally in CASA
 ```
 image_namebase='target-3c39-cont.widefield.dirty'
 
-tclean(vis=msfile, imagename=outname, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, pblimit=-1, gridder='widefield', wprojplanes=-1, chanchunks=-1)
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, pblimit=-1, gridder='widefield', wprojplanes=-1, chanchunks=-1)
 ```
-
-
-
-Self calibrate on the maser or continuum source after standard calibration in an attempt to improve SNR.
 
 Image the continuum data of the spectral line observation to evaluate the dynamic range to detect weak lines.
+Self calibrate on the maser or continuum source after standard calibration in an attempt to improve SNR.
 
-Create a dirty image to get an idea of clean threshold to use
+Statistic over the continuum source gives an indication of brightness contribution of the source for comparison to the strength of the line.
+Select a signal free region in the image to estimate dynamic range and to get an idea of clean threshold to use
 ```
+# view image and select region without any emission for SNR (e.g. a corner of the image)
+viewer(image_namebase+'.image')
 
-
-image_namebase='target-3c39-cont.dirty'
-tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=0, gain=0.85, deconvolver='hogbom', interactive=False, weighting='briggs', robust=-1)
-
-calstat=imstat(imagename=dirtyimage, stokes='I')
+# no emission region
+reg="box [[01:19:57.00558, +004.06.10.9569], [01:19:44.51596, +004.08.58.3711]]"
+calstat=imstat(imagename=image_namebase+'.image', stokes='I', region=reg)
 rms=calstat['rms'][0]
 print('RMS in continuum image: '+str(rms))
+
+calstat=imstat(imagename=image_namebase+'.image', stokes='I')
+# source region
+reg="box [[01:21:08.37606, +003.42.17.4379], [01:20:51.77674, +003.46.24.5274]]"
+calstat=imstat(imagename=image_namebase+'.image', stokes='I', region=reg)
 peak=calstat['max'][0]
 print('Peak in continuum image: '+str(peak))
 print('Dynamic range in continuum image: '+str(peak/rms))
 ```
-
-Use the results to set the clean threshold.
-Resulting dirty image gives `SNR = 0.0008595574428378256 Jy`, set the clean threshold to 3 times the RMS value approx `3 mJy`
-
-Select a signal free region in the image to estimate dynamic range
 ```
-reg="box [[01:21:08.37606, +003.42.17.4379], [01:20:51.77674, +003.46.24.5274]]"
-calstat=imstat(imagename=dirtyimage, stokes='I', region=reg)
-rms=calstat['rms'][0]
-print('RMS in continuum image: '+str(rms))
+RMS in continuum image: 0.000216603836467
+Peak in continuum image: 0.207614734769
+Dynamic range in continuum image: 958.499803861
+```
+Resulting dirty image gives `SNR = 0.000216603836467 Jy`, set the clean threshold to 3 times the RMS value approx `1 mJy`
 
-calstat=imstat(imagename=dirtyimage, stokes='I')
-peak=calstat['max'][0]
-print('Peak in continuum image: '+str(peak))
-print('Dynamic range in continuum image: '+str(peak/rms))
-```
 
-Statistic over the continuum source gives an indication of brightness contribution of the source for comparison to the strength of the line
-```
-reg="box [[01:21:08.37606, +003.42.17.4379], [01:20:51.77674, +003.46.24.5274]]"
-calstat=imstat(imagename=dirtyimage, stokes='I', region=reg)
-rms=calstat['rms'][0]
-print('RMS over continuum source: '+str(rms))
-peak=calstat['max'][0]
-print('Peak of continuum source: '+str(peak))
-print('Dynamic range in continuum source region: '+str(peak/rms))
-```
-Gives RMS = 8 mJy, and peak flux = 0.2 Jy.
+
 
 Create a continuum image after applying standard calibration results to get an indication of DR and if self calibration is needed.
 View the source to see how well it imaged allowing CASA to follow its own head and also view residual and check that it is noise like and no residual flux remain that may indicate self calibration is needed to improve quality of the calibration.
 ```
 image_namebase='target-3c39-cont.clean'
-tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=20000, gain=0.85, deconvolver='hogbom', interactive=False, weighting='briggs', robust=-1)
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=20000, gain=0.1, deconvolver='hogbom', savemodel='modelcolumn', interactive=False, weighting='briggs', robust=-1)
+
+pblimit=-1, gridder='standard', chanchunks=-1)
+pblimit=-1, gridder='widefield', wprojplanes=-1, chanchunks=-1)
+gain=0.85
+ 
+
+calstat=imstat(imagename=image_namebase+'.residual', stokes='I')
+rms=calstat['rms'][0]
+print('RMS in continuum image: '+str(rms))
+peak=calstat['max'][0]
+print('Peak in continuum image: '+str(peak))
+print('Dynamic range in continuum image: '+str(peak/rms))
 
 viewer(image_namebase+'.image')
 viewer(image_namebase+'.residual')
