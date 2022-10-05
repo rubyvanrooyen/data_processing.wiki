@@ -92,7 +92,7 @@ View the source to see how well it imaged allowing CASA to follow its own head a
 image_namebase='target-3c39-cont.clean'
 tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=20000, gain=0.1, deconvolver='hogbom', savemodel='modelcolumn', interactive=False, weighting='briggs', robust=-1)
 
-pblimit=-1, gridder='standard', chanchunks=-1)
+gridder='standard', chanchunks=-1)
 pblimit=-1, gridder='widefield', wprojplanes=-1, chanchunks=-1)
 gain=0.85
  
