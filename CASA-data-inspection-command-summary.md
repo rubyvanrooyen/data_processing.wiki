@@ -1,6 +1,6 @@
 Inspection of calibrator observation data for flagging    
 ```
-msfile = <filename>.ms
+msfile='1627186165_sdp_l0-cal.ms'
 listobs(msfile)
 ```
 
@@ -22,22 +22,37 @@ Identify field names, integration time and number of channels (basic averaging p
 ...
 ```
 
-Inspect for phase/amplitude outliers
+Inspect flux and gain calibrators for phase/amplitude outliers (RFI channels in passband)
 ```
 avgtime = '13405'
-avgchannel = '4096'
+
 fieldname = 'J0408-6545'
-
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', plotrange=[-1, -1, -180, 180])
-
-plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr')
-
-plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
-
-plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
-
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
 
 fieldname = 'J0108+0134'
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+```
+
+Inspect calibrators for bad scans to remove, as well as focus on gain calibrator to get an idea of gain solution interval
+```
+avgchannel = '4096'
+
+fieldname = 'J0408-6545'
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, coloraxis='corr', avgantenna=True)
+
+fieldname = 'J0108+0134'
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgbaseline=True, coloraxis='corr', iteraxis='scan')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
+plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgchannel=avgchannel, averagedata=True, avgscan=True, coloraxis='corr', avgantenna=True)
+
+```
+
+Inspect gain for phase/amplitude outliers
+```
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', plotrange=[-1, -1, -180, 180], iteraxis='antenna')
 
 plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='data', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna')
@@ -49,7 +64,10 @@ plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn
 ```
 Note: When inspecting data cleaned using the CARACal RFI masks, baseline averaging will lead to unexpected results due to NaN values not being handled correctly in the `plotms` averaging. In that case, remove `avgbaseline=True`.
 
-Check calibration table results
+
+
+
+Check calibration table results and refine gaincal solution interval.
 ```
 calibrator = 'J0408-6545'
 ktable='3C39_comet_OH-1627186165_sdp_l0-1gc_primary.K1'
@@ -83,6 +101,10 @@ avgchannel = '4096'
 
 calibrator = 'J0408-6545'
 calibrator = 'J0108+0134'
+
+
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime,
+      ...:  averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
 
 
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
