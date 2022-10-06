@@ -39,7 +39,7 @@ Clean and insert model into MS
 ```
 image_namebase='target-3c39-cont.standard.dirty'
 
-tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, pblimit=-1, gridder='standard', chanchunks=-1)
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', niter=0, threshold='0.1mJy', deconvolver='hogbom', weighting='briggs', savemodel='modelcolumn', interactive=False, gain=0.1, robust=-1, gridder='standard', chanchunks=-1)
 ```
 
 For wideband imaging, turn off primary beam mask (`pblimit<0`) and account for the w-term
@@ -66,13 +66,13 @@ viewer(image_namebase+'.image')
 reg="box [[01:19:57.00558, +004.06.10.9569], [01:19:44.51596, +004.08.58.3711]]"
 calstat=imstat(imagename=image_namebase+'.image', stokes='I', region=reg)
 rms=calstat['rms'][0]
-print('RMS in continuum image: '+str(rms))
 
-calstat=imstat(imagename=image_namebase+'.image', stokes='I')
 # source region
 reg="box [[01:21:08.37606, +003.42.17.4379], [01:20:51.77674, +003.46.24.5274]]"
 calstat=imstat(imagename=image_namebase+'.image', stokes='I', region=reg)
 peak=calstat['max'][0]
+
+print('RMS in continuum image: '+str(rms))
 print('Peak in continuum image: '+str(peak))
 print('Dynamic range in continuum image: '+str(peak/rms))
 ```
@@ -90,12 +90,7 @@ Create a continuum image after applying standard calibration results to get an i
 View the source to see how well it imaged allowing CASA to follow its own head and also view residual and check that it is noise like and no residual flux remain that may indicate self calibration is needed to improve quality of the calibration.
 ```
 image_namebase='target-3c39-cont.clean'
-tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=20000, gain=0.1, deconvolver='hogbom', savemodel='modelcolumn', interactive=False, weighting='briggs', robust=-1)
-
-gridder='standard', chanchunks=-1)
-pblimit=-1, gridder='widefield', wprojplanes=-1, chanchunks=-1)
-gain=0.85
- 
+tclean(vis=msfile, imagename=image_namebase, specmode='mfs', imsize=imsize, cell=cellsize, stokes='I', threshold='0.0Jy', niter=20000, gain=0.1, deconvolver='hogbom', savemodel='modelcolumn', interactive=False, weighting='briggs', robust=-1, gridder='standard', chanchunks=-1)
 
 calstat=imstat(imagename=image_namebase+'.residual', stokes='I')
 rms=calstat['rms'][0]
