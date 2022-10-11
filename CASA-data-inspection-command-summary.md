@@ -87,6 +87,7 @@ plotms(vis=gtable, xaxis='time', yaxis='amp', field=fieldname, coloraxis='baseli
 
 
 fieldname = 'J0108+0134'
+
 ktable='3C39_comet-1627186165_sdp_l0-1gc_secondary.K1'
 plotms(vis=ktable, xaxis='ant1', yaxis='delay', field=fieldname, coloraxis='antenna1')
 
@@ -119,6 +120,10 @@ calibrator = 'J0108+0134'
 
 
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='baseline', iteraxis='antenna')
+
+
+
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='scan', iteraxis='antenna', gridrows=3, gridcols=3)
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='baseline', iteraxis='scan', scan='1,12', gridrows=2, gridcols=1)
 plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgchannel=avgchannel, averagedata=True, coloraxis='baseline', iteraxis='scan', scan='1,12', gridrows=1, gridcols=2)
