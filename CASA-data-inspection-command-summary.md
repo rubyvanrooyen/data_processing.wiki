@@ -59,7 +59,7 @@ Note: When inspecting data cleaned using the CARACal RFI masks, baseline averagi
 
 
 ## Check calibration table results and refine gaincal solution interval.
-
+Check 
 ```
 fieldname = 'J0408-6545'
 
@@ -92,49 +92,33 @@ ktable='3C39_comet-1627186165_sdp_l0-1gc_secondary.K1'
 plotms(vis=ktable, xaxis='ant1', yaxis='delay', field=fieldname, coloraxis='antenna1')
 
 gtable='3C39_comet-1627186165_sdp_l0-1gc_secondary.G0'
-gtable='3C39_comet-1627186165_sdp_l0-1gc_primary_append-0.G1'
 plotms(vis=gtable, xaxis='time', yaxis='phase', iteraxis='antenna', field=fieldname, gridrows=3, gridcols=3, coloraxis='corr')
 plotms(vis=gtable, xaxis='time', yaxis='phase', iteraxis='antenna', field=fieldname, coloraxis='scan')
-
-
 ```
 
 
 Check calibration results on calibrators
 ```
+fieldname = 'J0408-6545'
+fieldname = 'J0108+0134'
 
-```
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, coloraxis='scan', averagedata=True, avgchannel=avgchannel)
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, coloraxis='scan', averagedata=True, avgchannel=avgchannel, iteraxis='antenna', gridrows=3, gridcols=3)
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, coloraxis='scan', averagedata=True, avgchannel=avgchannel, iteraxis='antenna')
 
-
-
-
-
-```
-msfile = '1627186165_sdp_l0-cal.ms'
-avgtime = '13405'
-avgchannel = '4096'
-
-
-calibrator = 'J0408-6545'
-calibrator = 'J0108+0134'
 
 
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='baseline', iteraxis='antenna')
-
-
-
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='scan', iteraxis='antenna', gridrows=3, gridcols=3)
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='baseline', iteraxis='scan', scan='1,12', gridrows=2, gridcols=1)
-plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgchannel=avgchannel, averagedata=True, coloraxis='baseline', iteraxis='scan', scan='1,12', gridrows=1, gridcols=2)
-
-
-
-plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
-plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgtime=avgtime, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
-plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
-plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', ydatacolumn='corrected', field=calibrator, avgchannel=avgchannel, averagedata=True, avgscan=True, avgbaseline=True, coloraxis='corr', antenna='m005&m001')
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='scan')
 ```
+
+
+
+
+```
+```
+
 
 Inspecting calibrated target
 ```
