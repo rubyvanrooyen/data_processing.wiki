@@ -106,19 +106,10 @@ plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn
 plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, coloraxis='scan', averagedata=True, avgchannel=avgchannel, iteraxis='antenna', gridrows=3, gridcols=3)
 plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, coloraxis='scan', averagedata=True, avgchannel=avgchannel, iteraxis='antenna')
 
-
-
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='baseline', iteraxis='antenna')
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='scan')
 ```
-
-
-
-
-```
-```
-
 
 Inspecting calibrated target
 ```
@@ -126,15 +117,19 @@ msfile='1627186165_sdp_l0-3c39-corr.ms'
 avgtime = '13734'
 avgchannel = '32768'
 
-plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', plotrange=[1.661, 1.673, 0, 0])
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', averagedata=True, avgchannel='1', avgtime=avgtime, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan')
+plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', averagedata=True, avgchannel='1', avgtime=avgtime, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
 
+plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', coloraxis='scan', averagedata=True, avgchannel=avgchannel, iteraxis='antenna', gridrows=3, gridcols=3)
+plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgscan=True, coloraxis='corr', iteraxis='antenna', gridrows=3, gridcols=3)
 plotms(vis=msfile, xaxis='time', yaxis='amp', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
-
 plotms(vis=msfile, xaxis='uvdist', yaxis='amp', correlation='XX,YY', antenna='*&*', coloraxis='corr, avgchannel='32768', avgtime='13734')
-
-plotms(vis=msfile, xaxis='time', yaxis='phase', correlation='XX,YY', averagedata=True, avgbaseline=True, avgchannel=avgchannel, coloraxis='corr')
-
 ```
+
+
+
+
 
 Inspect line data ranges (after uvcontsub)
 ```
