@@ -59,7 +59,7 @@ Note: When inspecting data cleaned using the CARACal RFI masks, baseline averagi
 
 
 ## Check calibration table results and refine gaincal solution interval.
-Check 
+
 ```
 fieldname = 'J0408-6545'
 
@@ -97,7 +97,7 @@ plotms(vis=gtable, xaxis='time', yaxis='phase', iteraxis='antenna', field=fieldn
 ```
 
 
-Check calibration results on calibrators
+## Check calibration results on calibrators
 ```
 fieldname = 'J0408-6545'
 fieldname = 'J0108+0134'
@@ -111,7 +111,7 @@ plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn
 plotms(vis=msfile, xaxis='freq', yaxis='phase', correlation='XX,YY', ydatacolumn='corrected', field=fieldname, avgtime=avgtime, averagedata=True, coloraxis='scan')
 ```
 
-Inspecting calibrated target
+## Inspecting calibrated target
 ```
 msfile='1627186165_sdp_l0-3c39-corr.ms'
 avgtime = '13734'
@@ -128,10 +128,7 @@ plotms(vis=msfile, xaxis='uvdist', yaxis='amp', correlation='XX,YY', antenna='*&
 ```
 
 
-
-
-
-Inspect line data ranges (after uvcontsub)
+## Inspect line data ranges (after uvcontsub)
 ```
 plotms(vis=msfile, xaxis='freq', yaxis='amp', correlation='XX,YY', avgtime=avgtime, averagedata=True, avgbaseline=True, avgchannel='1', coloraxis='corr', iteraxis='scan', spw='*:1.66494GHz~1.66681GHz')
 
